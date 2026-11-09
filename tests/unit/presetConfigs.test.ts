@@ -5,6 +5,7 @@
 
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { applyPreset, listPresets, PRESET_CONFIGS } from '../../sdks/presetConfigs';
+import type { RateLimitConfig } from '../../sdks/rateLimiter';
 import { TradeClient } from '../../sdks/tradeClient';
 import { createTestConfig } from '../setup';
 
@@ -100,7 +101,7 @@ describe('Preset Configurations', () => {
           password: 'test-pass',
           appId: 'test-app',
           appVersion: '1.0.0',
-          cid: 'test-cid',
+          cid: 12345,
           sec: 'test-sec'
         }
       };
@@ -121,7 +122,7 @@ describe('Preset Configurations', () => {
           password: 'test-pass',
           appId: 'test-app',
           appVersion: '1.0.0',
-          cid: 'test-cid',
+          cid: 12345,
           sec: 'test-sec'
         },
         enableMdSocket: true // Override preset
@@ -134,6 +135,8 @@ describe('Preset Configurations', () => {
     });
 
     it('should merge nested configurations correctly', () => {
+      // Partial override — applyPreset deep-merges the rest from the preset.
+      const rateLimitingOverride: Partial<RateLimitConfig> = { requestsPerSecond: 25 };
       const baseConfig = {
         stage: 'staging' as const,
         credentials: {
@@ -141,12 +144,11 @@ describe('Preset Configurations', () => {
           password: 'test-pass',
           appId: 'test-app',
           appVersion: '1.0.0',
-          cid: 'test-cid',
+          cid: 12345,
           sec: 'test-sec'
         },
-        rateLimiting: {
-          requestsPerSecond: 25 // Override preset rate limit
-        }
+        // Cast only to satisfy applyPreset's signature; the override is partial.
+        rateLimiting: rateLimitingOverride as RateLimitConfig
       };
 
       const configWithPreset = applyPreset(baseConfig, 'standard');
