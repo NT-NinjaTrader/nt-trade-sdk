@@ -42,7 +42,7 @@ describe('EnhancedMessageQueue', () => {
           maintenanceWindows: [],
           timezone: 'CT',
           queueTimeout: 300000,
-          retryAttempts: 3,
+          retryAttempts: 3
         },
         enableMaintenanceQueuing: true,
         queueTimeout: 300000,
@@ -76,7 +76,7 @@ describe('EnhancedMessageQueue', () => {
           maintenanceWindows: [],
           timezone: 'CT',
           queueTimeout: 600000,
-          retryAttempts: 5,
+          retryAttempts: 5
         },
         enableMaintenanceQueuing: true,
         queueTimeout: 600000,
@@ -144,18 +144,11 @@ describe('EnhancedMessageQueue', () => {
   });
 
   describe('Priority Management', () => {
-    it('should handle priority when enabled', () => {
+    // Priority is always supported (the old enablePriority flag is gone), so one
+    // construction check covers it; per-message priority goes through enqueueMessage.
+    it('should construct with priority always supported', () => {
       const config: Partial<EnhancedMessageQueueConfig> = {
-        maxSize: 100,
-      };
-
-      messageQueue = new EnhancedMessageQueue(config, mockLogger);
-      expect(messageQueue).toBeInstanceOf(EnhancedMessageQueue);
-    });
-
-    it('should work without priority when disabled', () => {
-      const config: Partial<EnhancedMessageQueueConfig> = {
-        maxSize: 100,
+        maxSize: 100
       };
 
       messageQueue = new EnhancedMessageQueue(config, mockLogger);
@@ -224,7 +217,7 @@ describe('EnhancedMessageQueue', () => {
           maintenanceWindows: [],
           timezone: 'CT',
           queueTimeout: 300000,
-          retryAttempts: 3,
+          retryAttempts: 3
         },
         enableMaintenanceQueuing: true,
         queueTimeout: 300000,
@@ -248,7 +241,7 @@ describe('EnhancedMessageQueue', () => {
           maintenanceWindows: [],
           timezone: 'CT',
           queueTimeout: 300000,
-          retryAttempts: 0,
+          retryAttempts: 0
         },
         enableMaintenanceQueuing: false,
         queueTimeout: 300000,

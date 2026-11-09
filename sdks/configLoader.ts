@@ -1157,10 +1157,10 @@ function validateConfig(config: Partial<AdvancedTradeClientConfig>): void {
 }
 
 /**
- * Creates a complete TradeClientConfig by merging environment variables with defaults
+ * Creates a complete AdvancedTradeClientConfig by merging environment variables with defaults
  *
  * @param env - Optional environment variables object (defaults to process.env)
- * @returns Complete TradeClientConfig ready for SDK instantiation
+ * @returns Complete AdvancedTradeClientConfig ready for SDK instantiation
  *
  * @example
  * ```typescript

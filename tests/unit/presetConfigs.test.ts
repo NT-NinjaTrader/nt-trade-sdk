@@ -135,6 +135,8 @@ describe('Preset Configurations', () => {
     });
 
     it('should merge nested configurations correctly', () => {
+      // Partial override — applyPreset deep-merges the rest from the preset.
+      const rateLimitingOverride: Partial<RateLimitConfig> = { requestsPerSecond: 25 };
       const baseConfig = {
         stage: 'staging' as const,
         credentials: {
@@ -145,8 +147,8 @@ describe('Preset Configurations', () => {
           cid: 12345,
           sec: 'test-sec'
         },
-        // Partial override — applyPreset deep-merges the rest from the preset.
-        rateLimiting: { requestsPerSecond: 25 } as RateLimitConfig
+        // Cast only to satisfy applyPreset's signature; the override is partial.
+        rateLimiting: rateLimitingOverride as RateLimitConfig
       };
 
       const configWithPreset = applyPreset(baseConfig, 'standard');
